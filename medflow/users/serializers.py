@@ -2,6 +2,8 @@ from .models import User, Patient, Assistant, Doctor
 from rest_framework import serializers
 from hospital.serializers import GeneralHistoryAnswerSerializer , GeneralHistoryQuestionSerializer
 from hospital.models import GeneralHistoryAnswer
+from django.contrib.auth import authenticate
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -49,6 +51,10 @@ class UserRegistrationSerializer(serializers.ModelSerializer , ):
          'password'
 
         ]
+        extra_kwargs = {
+                    "password": {"write_only":True}
+                }
+        
     def create (self , validated_data):
         validated_data['role']= "patient"
         user = User.objects.create_user(**validated_data)
@@ -82,8 +88,8 @@ class PatientRegistrationSerializer(serializers.ModelSerializer):
 
 class RegistrationSerializer(serializers.ModelSerializer , ):
     class Meta:
-            model =User
-            fields = ['id',
+        model =User
+        fields = ['id',
          'username',
          'email', 
          'first_name', 
@@ -94,6 +100,10 @@ class RegistrationSerializer(serializers.ModelSerializer , ):
          'password'
 
         ]
+        extra_kwargs = {
+            "password": {"write_only":True}
+        }
+
     def create (self , validated_data):
         user = User.objects.create_user(**validated_data)
         user.save()
@@ -133,12 +143,24 @@ class   AssistantRegistrationSerializer (serializers.ModelSerializer):
         return assistant
 
 
+class LogInSerializer (serializers.Serializer):
+   username = serializers.CharField()
+   password = serializers.CharField(write_only = True)
+   def validate(self, data):
+        username = data.get('username')
+        password = data.get('password')
 
+        user = authenticate(
+            username=username,
+            password=password
+        )
+        if user is None:
+            raise serializers.ValidationError(
+                "Invalid username or password."
+            )
+        refresh = RefreshToken.for_user(user)
+        return {
+            'refresh': str(refresh),
+            'access': str(refresh.access_token),
+        }
 
-
-
-
-    
-
-
-       
