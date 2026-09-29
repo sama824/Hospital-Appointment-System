@@ -2,7 +2,7 @@ from django.shortcuts import render
 from .serializers import*
 from rest_framework.viewsets import ModelViewSet
 from .permissions import *
-
+from rest_framework.filters import SearchFilter
 
 # Create your views here.
 
@@ -11,3 +11,6 @@ class DepartmentApiViewSet (ModelViewSet):
     queryset= Department.objects.all()
     serializer_class = DepartmentSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    filter_backends = [SearchFilter]
+    search_fields = ["name"]
