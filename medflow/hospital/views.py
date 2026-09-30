@@ -38,3 +38,9 @@ class MedicalHistoryApiViewSet (ModelViewSet) :
     search_fields = ["title"]
 
 
+class HistoryEntryApiViewSet (ModelViewSet) :
+    queryset = HistoryEntry.objects.all ()
+    serializer_class = HistoryEntrySerializer
+    permission_classes =[MedicalHistoryPermission]
+    
+
