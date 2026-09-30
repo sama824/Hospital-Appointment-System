@@ -17,16 +17,22 @@ class GeneralHistoryAnswerSerializer(serializers.ModelSerializer):
         model = GeneralHistoryAnswer
         fields = ['id', 'patient', 'question', 'answer_text', 'answer_boolean']
 
-class MedicalHistorySerializer(serializers.ModelSerializer):
-    
-    class Meta:
-        model = MedicalHistory
-        fields = ['id', 'patient', 'title']
+
 
 class HistoryEntrySerializer(serializers.ModelSerializer):
     class Meta:
         model = HistoryEntry
         fields = ['id', 'medicalhistory', 'content', 'date']
+
+
+class MedicalHistorySerializer(serializers.ModelSerializer):
+    entries = HistoryEntrySerializer(many = True)
+
+    class Meta:
+        model = MedicalHistory
+        fields = ['id', 'patient', 'title' , "entries"]
+
+    
 
 class AppointmentSerializer(serializers.ModelSerializer):
     class Meta:
