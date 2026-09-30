@@ -27,4 +27,3 @@ class  GeneralHistoryAnswerApiViewSet (ModelViewSet):
     queryset =  GeneralHistoryAnswer.objects.all()
     serializer_class = GeneralHistoryAnswerSerializer
     permission_classes = [IsAdminOrReadOnly] 
-

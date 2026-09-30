@@ -2,6 +2,20 @@ from rest_framework.permissions import BasePermission
 
 class IsAdminOrReadOnly(BasePermission):
     def has_permission(self, request, view):
-        if request.method in ["GET" , "HEAD" , "OPTIONS"]:
+        if request.method == "GET":
             return request.user.is_authenticated
         return request.user.is_authenticated and request.user.role == "admin"
+
+
+
+class MedicalHistoryPermission (BasePermission) :
+    def has_permission(self, request, view):
+        if request.method == "GET":
+            return request.user.is_authenticated
+        elif request.method in ["POST" , "PUT" , "PATCH"]:
+             return request.user.is_authenticated and request.user.role == "doctor"
+        else:
+            return request.user.is_authenticated and request.user.role == "admin"
+
+
+        
