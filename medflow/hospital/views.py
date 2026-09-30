@@ -14,3 +14,12 @@ class DepartmentApiViewSet (ModelViewSet):
 
     filter_backends = [SearchFilter]
     search_fields = ["name"]
+
+
+class GeneralHistoryQuestionApiViewSet (ModelViewSet):
+    queryset = GeneralHistoryQuestion.objects.all()
+    serializer_class = GeneralHistoryQuestionSerializer
+    pagination_class = [IsAdminOrReadOnly]
+
+
+
