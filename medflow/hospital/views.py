@@ -27,3 +27,14 @@ class  GeneralHistoryAnswerApiViewSet (ModelViewSet):
     queryset =  GeneralHistoryAnswer.objects.all()
     serializer_class = GeneralHistoryAnswerSerializer
     permission_classes = [IsAdminOrReadOnly] 
+
+
+class MedicalHistoryApiViewSet (ModelViewSet) :
+    queryset = MedicalHistory.objects.all()
+    serializer_class= MedicalHistorySerializer
+    permission_classes = [MedicalHistoryPermission]
+
+    filter_backends = [ SearchFilter]
+    search_fields = ["title"]
+
+

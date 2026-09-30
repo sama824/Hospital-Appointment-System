@@ -45,7 +45,7 @@ class MedicalHistory (models.Model):
 
 
 class HistoryEntry (models.Model):
-    medicalhistory = models.ForeignKey(MedicalHistory, on_delete=models.CASCADE)
+    medicalhistory = models.ForeignKey(MedicalHistory, on_delete=models.CASCADE , related_name= "entries")
     content = models.TextField()
     date = models.DateField()
 

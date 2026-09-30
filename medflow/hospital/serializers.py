@@ -18,6 +18,7 @@ class GeneralHistoryAnswerSerializer(serializers.ModelSerializer):
         fields = ['id', 'patient', 'question', 'answer_text', 'answer_boolean']
 
 class MedicalHistorySerializer(serializers.ModelSerializer):
+    
     class Meta:
         model = MedicalHistory
         fields = ['id', 'patient', 'title']
