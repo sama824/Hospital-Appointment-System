@@ -103,5 +103,21 @@ class PatientListApiView(ListAPIView):
     filter_backends = [SearchFilter]
     search_fields = ["user__username"]
 
+class DoctorListApiView(ListAPIView):
+    serializer_class = DoctorSerializer
+    queryset = Doctor.objects.all()
+    filter_backends = [SearchFilter]
+    search_fields = ["user__username" , "department__name"]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.role == "assistant":
+            return Doctor.objects.filter(assistant__user=user)
+        return Doctor.objects.all()
+
+class DoctorDetailApiView(RetrieveAPIView):
+    serializer_class = DoctorSerializer
+    queryset = Doctor.objects.all()
+
 
 
