@@ -20,6 +20,10 @@ class AssistantRegistrationApiView(CreateAPIView):
     serializer_class = AssistantRegistrationSerializer
     permission_classes = [IsAdmIN]
 
+class AdminRegistrationApiView(CreateAPIView):
+    serializer_class = RegistrationSerializer
+    permission_classes = [IsAdmIN]
+
 class LogInApiView(CreateAPIView):
     serializer_class = LogInSerializer
 
@@ -36,8 +40,18 @@ class DoctorProfileApiView(RetrieveAPIView):
     def get_object(self):
         return self.request.user.doctor
     permission_classes = [IsAuthenticated]  
-    
-     
+
+class AssistantProfileApiView(RetrieveAPIView):
+    serializer_class = AssistantSerializer
+    def get_object(self):
+        return self.request.user.assistant
+    permission_classes = [IsAuthenticated] 
+
+class AdminProfileApiView(RetrieveAPIView):
+    serializer_class = RegistrationSerializer
+    def get_object(self):
+        return self.request.user
+    permission_classes = [IsAuthenticated]
 
 
      

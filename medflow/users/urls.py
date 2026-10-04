@@ -10,5 +10,6 @@ urlpatterns = [
     path("token/refresh",TokenRefreshView.as_view() , name="token_refresh"),
     path("profile/",PatientProfileApiView.as_view(), name="profile"),
     path("doctor/profile/",DoctorProfileApiView.as_view(), name="doctor_profile"),
-
+    path("assistant/profile/",AssistantProfileApiView.as_view(), name="assistant_profile"),
+    path("admin/profile/",AdminProfileApiView.as_view(), name="admin_profile"),
 ]
