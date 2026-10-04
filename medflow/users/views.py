@@ -3,8 +3,9 @@ from .serializers import *
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.generics import CreateAPIView
+from rest_framework.generics import *
 from .permissions import *
+from rest_framework.permissions import IsAuthenticated
 # Create your views here.
 
 class PatientRegistrationApiView(CreateAPIView):
@@ -22,7 +23,15 @@ class AssistantRegistrationApiView(CreateAPIView):
 class LogInApiView(CreateAPIView):
     serializer_class = LogInSerializer
 
+
+
+class PatientProfileApiView(RetrieveAPIView):
+    serializer_class = PatientSerializer
+    def get_object(self):
+        return self.request.user.patient
+    permission_classes = [IsAuthenticated]
     
+
 
      
 
