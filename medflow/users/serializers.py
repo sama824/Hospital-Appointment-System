@@ -14,7 +14,6 @@ class UserSerializer(serializers.ModelSerializer):
          'email', 
          'first_name', 
          'last_name', 
-         'role', 
          'phone_number', 
          'profile_picture'
         ]
@@ -25,18 +24,21 @@ class PatientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Patient
         fields = ['id', 'user', 'date_of_birth', 'address', 'gender']
+        read_only_fields = ['id']
 
 class DoctorSerializer(serializers.ModelSerializer):
     user = UserSerializer()
     class Meta:
         model = Doctor
         fields = ['id', 'user', 'description', 'department', 'assistant']
+        read_only_fields = ['id']
 
 class AssistantSerializer(serializers.ModelSerializer):
     user = UserSerializer()
     class Meta:
         model = Assistant
         fields = ['id', 'user', 'department']
+        read_only_fields = ['id']
 
 class UserRegistrationSerializer(serializers.ModelSerializer , ):
     class Meta:
