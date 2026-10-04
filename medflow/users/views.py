@@ -56,4 +56,9 @@ class AdminProfileApiView(RetrieveAPIView):
 
      
 
+class DeleteProfileApiView(DestroyAPIView):
+    serializer_class = RegistrationSerializer
+    def get_object(self):
+        return self.request.user
+    permission_classes = [IsAuthenticated , DeletePermission]
 

@@ -12,4 +12,5 @@ urlpatterns = [
     path("doctor/profile/",DoctorProfileApiView.as_view(), name="doctor_profile"),
     path("assistant/profile/",AssistantProfileApiView.as_view(), name="assistant_profile"),
     path("admin/profile/",AdminProfileApiView.as_view(), name="admin_profile"),
+    path("delete/profile/",DeleteProfileApiView.as_view(), name="delete_profile"),
 ]
