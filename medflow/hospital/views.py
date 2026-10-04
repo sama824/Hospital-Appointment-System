@@ -1,8 +1,11 @@
 from django.shortcuts import render
+
+from medflow.users.models import Patient
 from .serializers import*
 from rest_framework.viewsets import ModelViewSet
 from .permissions import *
 from rest_framework.filters import SearchFilter
+from rest_framework.exceptions import PermissionDenied
 
 # Create your views here.
 
@@ -58,3 +61,31 @@ class HistoryEntryApiViewSet (ModelViewSet) :
     permission_classes =[MedicalHistoryPermission]
 
 
+class AppointmentApiViewSet (ModelViewSet) :
+    queryset = Appointment.objects.all()
+    serializer_class = AppointmentSerializer
+    permission_classes = [AppointmentPermission]
+
+    filter_backends = [SearchFilter]
+    search_fields = ["date" , "time"]
+
+    def perform_create(self, serializer):
+        patient= Patient.objects.get(user=self.request.user)
+        doctor= serializer.validated_data["doctor"]
+        date= serializer.validated_data["date"]
+        if Appointment.objects.filter(patient=patient, doctor=doctor, date=date).exclude(status="cancelled").exists():
+            raise serializers.ValidationError("You already have an appointment with this doctor on this date.")
+        queue_number = Appointment.objects.filter(doctor=doctor, date=date).exclude(status="cancelled").count() + 1
+        serializer.save(queue_number=queue_number)
+                                    
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.role == "patient":
+            return Appointment.objects.filter(patient__user=user)
+        elif user.role == "assistant":
+            return Appointment.objects.filter(doctor__assistant__user=user)
+        elif user.role == 'admin':
+            return Appointment.objects.all()
+        else:
+            raise PermissionDenied('You do not have permission to view this resource.')

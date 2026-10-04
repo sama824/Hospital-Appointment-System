@@ -62,3 +62,5 @@ class DeleteProfileApiView(DestroyAPIView):
         return self.request.user
     permission_classes = [IsAuthenticated , DeletePermission]
 
+
+
