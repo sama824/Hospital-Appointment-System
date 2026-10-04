@@ -8,6 +8,7 @@ urlpatterns = [
     path("assistant/register/" , AssistantRegistrationApiView.as_view(), name ="assistant_register"),
     path("login/",LogInApiView.as_view(),name="login"),
     path("token/refresh",TokenRefreshView.as_view() , name="token_refresh"),
-    path("profile/",PatientProfileApiView.as_view(), name="profile")
+    path("profile/",PatientProfileApiView.as_view(), name="profile"),
+    path("doctor/profile/",DoctorProfileApiView.as_view(), name="doctor_profile"),
 
 ]

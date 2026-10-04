@@ -30,7 +30,14 @@ class PatientProfileApiView(RetrieveAPIView):
     def get_object(self):
         return self.request.user.patient
     permission_classes = [IsAuthenticated]
+
+class DoctorProfileApiView(RetrieveAPIView):
+    serializer_class = DoctorSerializer
+    def get_object(self):
+        return self.request.user.doctor
+    permission_classes = [IsAuthenticated]  
     
+     
 
 
      
