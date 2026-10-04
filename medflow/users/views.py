@@ -27,7 +27,7 @@ class AdminRegistrationApiView(CreateAPIView):
     serializer_class = RegistrationSerializer
     permission_classes = [IsAdmIN]
 
-    
+
 
 ############################################
 class LogInApiView(CreateAPIView):
@@ -74,9 +74,28 @@ class DeleteProfileApiView(DestroyAPIView):
 
 ##############################
 class UpdateProfileApiView(UpdateAPIView):
-    serializer_class = PatientSerializer
-    queryset = Patient.objects.all()
-    permission_classes = [IsAuthenticated , UpdatePermission]
+    def get_object(self):
+        return self.request.user
+    
+    def get_serializer_class(self):
+        user = self.request.user
+        if user.role == "patient":
+            return PatientSerializer
+        elif user.role == "doctor":
+            return DoctorSerializer
+        elif user.role == "assistant":
+            return AssistantSerializer
+    permission_classes = [UpdatePermission]   
+    
+
+class ChangePasswordApiView(UpdateAPIView):
+    serializer_class = ChangePasswordSerializer
+    def get_object(self):
+        return self.request.user
+    permission_classes = [IsAuthenticated]
+
+##########################################
+
 
 
 
