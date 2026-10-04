@@ -6,6 +6,7 @@ from rest_framework import status
 from rest_framework.generics import *
 from .permissions import *
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.filters import SearchFilter
 # Create your views here.
 
 class PatientRegistrationApiView(CreateAPIView):
@@ -96,6 +97,11 @@ class ChangePasswordApiView(UpdateAPIView):
 
 ##########################################
 
+class PatientListApiView(ListAPIView):
+    serializer_class = PatientSerializer
+    queryset = Patient.objects.all()
+    filter_backends = [SearchFilter]
+    search_fields = ["user__username"]
 
 
 
