@@ -19,4 +19,5 @@ urlpatterns = [
     path("patients/",PatientListApiView.as_view(), name="patient_list"),
     path("doctors/",DoctorListApiView.as_view(), name="doctor_list"),
     path("doctors/<int:pk>/",DoctorDetailApiView.as_view(), name="doctor_detail"),
+    path("assistants/",AssistantListApiView.as_view(), name="assistant_list"),
 ]

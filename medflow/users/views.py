@@ -119,5 +119,11 @@ class DoctorDetailApiView(RetrieveAPIView):
     serializer_class = DoctorSerializer
     queryset = Doctor.objects.all()
 
+class AssistantListApiView(ListAPIView):
+    serializer_class = AssistantSerializer
+    queryset = Assistant.objects.all()
+    filter_backends = [SearchFilter]
+    search_fields = ["user__username" , "department__name"]
+
 
 
