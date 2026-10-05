@@ -26,13 +26,17 @@ class AssistantRegistrationApiView(CreateAPIView):
 
 class AdminRegistrationApiView(CreateAPIView):
     serializer_class = RegistrationSerializer
-    permission_classes = [IsAdmIN]
+    #permission_classes = [IsAdmIN]
 
 
 
 ############################################
-class LogInApiView(CreateAPIView):
-    serializer_class = LogInSerializer
+class LogInApiView(APIView):
+    def post(self, request):
+        serializer = LogInSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        return Response(serializer.validated_data)
 
 
 ############################################
