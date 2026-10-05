@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from medflow.users.models import Patient
+from users.models import Patient
 from .serializers import*
 from rest_framework.viewsets import ModelViewSet
 from .permissions import *
