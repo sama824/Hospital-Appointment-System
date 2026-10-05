@@ -27,7 +27,7 @@ class HistoryEntrySerializer(serializers.ModelSerializer):
 
 
 class MedicalHistorySerializer(serializers.ModelSerializer):
-    entries = HistoryEntrySerializer(many = True)
+    entries = HistoryEntrySerializer(many = True , read_only = True)
 
     class Meta:
         model = MedicalHistory

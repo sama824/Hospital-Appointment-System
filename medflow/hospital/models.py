@@ -31,7 +31,7 @@ class  GeneralHistoryAnswer(models.Model):
     answer_boolean = models.BooleanField(null=True, blank=True)
 
     def __str__(self):
-        return f"{self.patient.username} - {self.question.question}"
+        return f"{self.patient.user.username} - {self.question.question}"
 
 
 

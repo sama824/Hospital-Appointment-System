@@ -26,7 +26,7 @@ class AssistantRegistrationApiView(CreateAPIView):
 
 class AdminRegistrationApiView(CreateAPIView):
     serializer_class = RegistrationSerializer
-    #permission_classes = [IsAdmIN]
+    permission_classes = [IsAdmIN]
 
 
 
@@ -71,7 +71,6 @@ class AdminProfileApiView(RetrieveAPIView):
 #############################    
 
 class DeleteProfileApiView(DestroyAPIView):
-    serializer_class = RegistrationSerializer
     def get_object(self):
         return self.request.user
     permission_classes = [IsAuthenticated , DeletePermission]
@@ -90,7 +89,7 @@ class UpdateProfileApiView(UpdateAPIView):
             return DoctorSerializer
         elif user.role == "assistant":
             return AssistantSerializer
-    permission_classes = [UpdatePermission]   
+    permission_classes = [IsAuthenticated , UpdatePermission]   
     
 
 class ChangePasswordApiView(UpdateAPIView):
@@ -106,12 +105,14 @@ class PatientListApiView(ListAPIView):
     queryset = Patient.objects.all()
     filter_backends = [SearchFilter]
     search_fields = ["user__username"]
+    permission_classes = [IsAuthenticated]
 
 class DoctorListApiView(ListAPIView):
     serializer_class = DoctorSerializer
     queryset = Doctor.objects.all()
     filter_backends = [SearchFilter]
     search_fields = ["user__username" , "department__name"]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         user = self.request.user
@@ -122,12 +123,14 @@ class DoctorListApiView(ListAPIView):
 class DoctorDetailApiView(RetrieveAPIView):
     serializer_class = DoctorSerializer
     queryset = Doctor.objects.all()
+    permission_classes = [IsAuthenticated]
 
 class AssistantListApiView(ListAPIView):
     serializer_class = AssistantSerializer
     queryset = Assistant.objects.all()
     filter_backends = [SearchFilter]
     search_fields = ["user__username" , "department__name"]
+    permission_classes = [IsAuthenticated]
 
 
 

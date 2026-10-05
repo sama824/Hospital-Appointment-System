@@ -1,5 +1,5 @@
 from django.shortcuts import render
-
+from rest_framework.permissions import IsAuthenticated
 from users.models import Patient
 from .serializers import*
 from rest_framework.viewsets import ModelViewSet
@@ -22,14 +22,14 @@ class DepartmentApiViewSet (ModelViewSet):
 class GeneralHistoryQuestionApiViewSet (ModelViewSet):
     queryset = GeneralHistoryQuestion.objects.all()
     serializer_class = GeneralHistoryQuestionSerializer
-    pagination_class = [IsAdminOrReadOnly]
+    permission_classes = [IsAdminOrReadOnly]
 
 
 
 class  GeneralHistoryAnswerApiViewSet (ModelViewSet):
     queryset =  GeneralHistoryAnswer.objects.all()
     serializer_class = GeneralHistoryAnswerSerializer
-    permission_classes = [IsAdminOrReadOnly] 
+    permission_classes = [IsAuthenticated] 
 
 
 class MedicalHistoryApiViewSet (ModelViewSet) :
