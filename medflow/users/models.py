@@ -39,4 +39,7 @@ class Doctor(models.Model):
     department = models.ForeignKey("hospital.Department", on_delete=models.CASCADE)
     assistant = models.ForeignKey (Assistant , on_delete=models.CASCADE)
 
+    def __str__(self):
+        return self.user.username
+
      
