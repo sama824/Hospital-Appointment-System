@@ -26,6 +26,23 @@ class PatientSerializer(serializers.ModelSerializer):
         fields = ['id', 'user', 'date_of_birth', 'address', 'gender']
         read_only_fields = ['id']
 
+    def update(self, instance, validated_data):
+        user_data = validated_data.pop('user' , {})
+
+        user = instance.user
+
+        for attr, value in user_data.items():
+            setattr(user, attr, value)
+
+        user.save()
+
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+
+        instance.save()
+
+        return instance
+
 class DoctorSerializer(serializers.ModelSerializer):
     user = UserSerializer()
     class Meta:
@@ -33,12 +50,46 @@ class DoctorSerializer(serializers.ModelSerializer):
         fields = ['id', 'user', 'description', 'department', 'assistant']
         read_only_fields = ['id']
 
+    def update(self, instance, validated_data):
+        user_data = validated_data.pop('user' , {})
+
+        user = instance.user
+
+        for attr, value in user_data.items():
+            setattr(user, attr, value)
+
+        user.save()
+
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+
+        instance.save()
+
+        return instance
+
 class AssistantSerializer(serializers.ModelSerializer):
     user = UserSerializer()
     class Meta:
         model = Assistant
         fields = ['id', 'user', 'department']
         read_only_fields = ['id']
+
+    def update(self, instance, validated_data):
+        user_data = validated_data.pop('user' , {})
+
+        user = instance.user
+
+        for attr, value in user_data.items():
+            setattr(user, attr, value)
+
+        user.save()
+
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+
+        instance.save()
+
+        return instance
 
 class UserRegistrationSerializer(serializers.ModelSerializer , ):
     class Meta:

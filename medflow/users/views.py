@@ -78,19 +78,27 @@ class DeleteProfileApiView(DestroyAPIView):
 
 ##############################
 class UpdateProfileApiView(UpdateAPIView):
+    permission_classes = [IsAuthenticated, UpdatePermission]
+
     def get_object(self):
-        return self.request.user
-    
+        user = self.request.user
+
+        if user.role == "patient":
+            return user.patient
+        elif user.role == "doctor":
+            return user.doctor
+        elif user.role == "assistant":
+            return user.assistant
+
     def get_serializer_class(self):
         user = self.request.user
+
         if user.role == "patient":
             return PatientSerializer
         elif user.role == "doctor":
             return DoctorSerializer
         elif user.role == "assistant":
             return AssistantSerializer
-    permission_classes = [IsAuthenticated , UpdatePermission]   
-    
 
 class ChangePasswordApiView(UpdateAPIView):
     serializer_class = ChangePasswordSerializer
