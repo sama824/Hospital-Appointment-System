@@ -77,7 +77,7 @@ API Documentation
 
 API testing and documentation were handled using Apidog.
 
-[View API Documentation](6t5qw4jr4t.apidog.io)
+[View API Documentation](https://6t5qw4jr4t.apidog.io)
 
 Database Design
 
