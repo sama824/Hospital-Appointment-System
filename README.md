@@ -77,12 +77,12 @@ API Documentation
 
 API testing and documentation were handled using Apidog.
 
-[ 6t5qw4jr4t.apidog.io ]
+[View API Documentation](6t5qw4jr4t.apidog.io)
 
 Database Design
 
 The database was designed using Django Models.
-
+[medflow ERD](ERD.png)
 
 ---
 
