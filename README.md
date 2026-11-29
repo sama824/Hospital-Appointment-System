@@ -83,7 +83,6 @@ Database Design
 
 The database was designed using Django Models.
 
-[https://lucid.app/lucidchart/926fda20-cf37-4a1d-b20b-9b317f33a98c/edit?invitationId=inv_a6cc869c-0477-40a1-85ee-806bbd519d6a]
 
 ---
 
