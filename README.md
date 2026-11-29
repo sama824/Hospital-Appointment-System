@@ -82,7 +82,7 @@ API testing and documentation were handled using Apidog.
 Database Design
 
 The database was designed using Django Models.
-
+![Medflow ERD] (Screenshot (131).png)
 
 ---
 
