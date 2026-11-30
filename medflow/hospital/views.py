@@ -46,7 +46,7 @@ class MedicalHistoryApiViewSet (ModelViewSet) :
             return MedicalHistory.objects.filter(patient__user=user)
     
 
-        if user.role == "doctor":
+        elif user.role == "doctor":
             patient_id = self.request.query_params.get("patient_id")
 
             return MedicalHistory.objects.filter(
@@ -59,6 +59,21 @@ class HistoryEntryApiViewSet (ModelViewSet) :
     queryset = HistoryEntry.objects.all ()
     serializer_class = HistoryEntrySerializer
     permission_classes =[MedicalHistoryPermission]
+
+    filter_backends = [ SearchFilter]
+    search_fields = ["date"]
+
+    def get_queryset(self):
+            user = self.request.user
+            if user.role == "patient":
+                return HistoryEntry.objects.filter(medical_history__patient__user=user)
+
+
+            elif user.role == "doctor":
+                patient_id = self.request.query_params.get("patient_id")
+                return HistoryEntry.objects.filter(
+                    medical_history__patient_id=patient_id
+                )
 
 
 class AppointmentApiViewSet (ModelViewSet) :
